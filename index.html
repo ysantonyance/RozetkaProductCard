@@ -1,0 +1,295 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="">
+
+  <meta property="og:title" content="">
+  <meta property="og:type" content="">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:alt" content="">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#fafafa">
+</head>
+
+<body>
+
+<div id="products-container"></div>
+
+<script>
+  function CreateCard(imgUrl, name, rate, oldPrice, newPrice) {
+    let card = document.createElement("div");
+    card.className = "product";
+
+    let img = document.createElement("img");
+    img.src = imgUrl;
+
+    let cardName = document.createElement("p");
+    cardName.className = "name";
+    cardName.textContent = name;
+
+    let rating = document.createElement("div");
+    rating.className = "rating";
+    let starCount = (rate && rate > 0) ? rate : 0;
+
+    for (let i = 0; i < 5; i++) {
+      let star = document.createElement("span");
+      if (i < starCount) {
+        star.textContent = "⭐";
+      } else {
+        star.textContent = "☆";
+      }
+      rating.appendChild(star);
+    }
+
+    let pricesWrapper = document.createElement("div");
+    pricesWrapper.className = "prices-wrapper";
+    let price = document.createElement("span");
+    price.className = "price";
+    let priceSale = document.createElement("span");
+    priceSale.className = "priceSale";
+
+    if (newPrice && newPrice < oldPrice) {
+      price.textContent = `${oldPrice} ₴`;
+      price.style.textDecoration = "line-through";
+      price.style.color = "grey";
+
+      priceSale.textContent = `${newPrice} ₴`;
+      priceSale.style.display = "inline";
+      priceSale.style.color = "red";
+      priceSale.style.fontWeight = "bold";
+      priceSale.style.fontSize = "1.2em";
+    } else {
+      priceSale.style.display = "none";
+      price.textContent = `${oldPrice} ₴`
+      price.style.textDecoration = "none";
+      price.style.color = "black";
+      price.style.fontWeight = "bold";
+      price.style.fontSize = "1.2em";
+    }
+
+    pricesWrapper.appendChild(price);
+    pricesWrapper.appendChild(priceSale);
+
+    let button = document.createElement("button");
+    button.className = "cart-button";
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M24-16C10.7-16 0-5.3 0 8S10.7 32 24 32l45.3 0c3.9 0 7.2 2.8 7.9 6.6l52.1 286.3c6.2 34.2 36 59.1 70.8 59.1L456 384c13.3 0 24-10.7 24-24s-10.7-24-24-24l-255.9 0c-11.6 0-21.5-8.3-23.6-19.7l-5.1-28.3 303.6 0c30.8 0 57.2-21.9 62.9-52.2L568.9 69.9C572.6 50.2 557.5 32 537.4 32l-412.7 0-.4-2c-4.8-26.6-28-46-55.1-46L24-16zM208 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm224 0a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/></svg>';
+
+    let bottomSection = document.createElement("div");
+    bottomSection.className = "bottom-section";
+    bottomSection.appendChild(pricesWrapper);
+    bottomSection.appendChild(button);
+
+    card.appendChild(img);
+    card.appendChild(cardName);
+    card.appendChild(rating);
+    card.appendChild(bottomSection);
+
+    return card;
+  }
+
+  let products = [
+    {
+      img: "https://content.rozetka.com.ua/goods/images/big/509244702.jpg",
+      name: "Паста з матовим ефектом для укладки Elea Professional Mat Sculpting Paste 75 гр",
+      rate: 5,
+      oldPrice: 488,
+      newPrice: 288
+    },
+    {
+      img: "https://content.rozetka.com.ua/goods/images/big/321284478.jpg",
+      name: "М'яка іграшка Pusheen cat 23 х 25 см Серце Сірий (v-11920)",
+      rate: undefined,
+      oldPrice: 566,
+      newPrice: undefined
+    },
+    {
+      img: "https://content.rozetka.com.ua/goods/images/big/591744684.jpg",
+      name: "Чашка 250 мл Kamille из боросиликатного стекла с двойными стенками котик КМ-9017",
+      rate: 5,
+      oldPrice: 348,
+      newPrice: 290
+    },
+    {
+      img: "https://content.rozetka.com.ua/goods/images/big/531512722.jpg",
+      name: "Піала керамічна BonaDi Квітка 500мл рожевий (928-134)",
+      rate: undefined,
+      oldPrice: 261,
+      newPrice: undefined
+    },
+    {
+      img: "https://content.rozetka.com.ua/goods/images/big/358899023.jpg",
+      name: "Плюшева м’яка іграшка Тюлень Seal (20 см) тренди TikTok декор для дитячої кімнати подарунок на день народження",
+      rate: 5,
+      oldPrice: 330,
+      newPrice: 290,
+    },
+    {
+      img: "https://content1.rozetka.com.ua/goods/images/big/447353793.jpg",
+      name: "М'яка іграшка антистрес Wonkey Хом'як Міша 15см",
+      rate: 5,
+      oldPrice: 285,
+      newPrice: 270,
+    },
+    {
+      img: "https://content2.rozetka.com.ua/goods/images/big/446872400.jpg",
+      name: "М'яка іграшка антистрес WONKEY Їжак Євген 25см 33014",
+      rate: 5,
+      oldPrice: 380,
+      newPrice: 350,
+    },
+    {
+      img: "https://content2.rozetka.com.ua/goods/images/big/540512340.jpg",
+      name: "Іграшка Голуб Валєра м'яка іграшка антистрес Блоптоп для дітей (арт 12387)",
+      rate: 2,
+      oldPrice: 290,
+      newPrice: undefined
+    },
+    {
+      img: "https://content.rozetka.com.ua/goods/images/big/662447054.jpg",
+      name: "Килимок для миші у вінтажному стилі 800x300 мм. Великий ігровий килимок зі зносостійким покриттям (88035sk)",
+      rate: 5,
+      oldPrice: 758,
+      newPrice: 299
+    },
+    {
+      img: "https://content2.rozetka.com.ua/goods/images/big/616909190.webp",
+      name: "Зарядна станція EcoFlow DELTA Pro 3",
+      rate: 5,
+      oldPrice: 158000,
+      newPrice: undefined
+    },
+    {
+      img: "https://content2.rozetka.com.ua/goods/images/big/375851193.jpg",
+      name: "Упаковка цукерок Raffaello 260 г (4008400180724)",
+      rate: 5,
+      oldPrice: 373,
+      newPrice: undefined,
+    },
+    {
+      img: "https://content1.rozetka.com.ua/goods/images/big_tile/17397334.jpg",
+      name: "Гра The Last of Us: Part II для PS4 (Blu-ray диск)",
+      rate: 5,
+      oldPrice: 1599,
+      newPrice: undefined
+    },
+    {
+      img: "https://content.rozetka.com.ua/goods/images/big_tile/364868273.jpg",
+      name: "Гра Stardew Valley для Xbox One/Series - Europe (Ключ активації )",
+      rate: undefined,
+      oldPrice: 1457,
+      newPrice: 1115
+    },
+    {
+      img: "https://content2.rozetka.com.ua/goods/images/big_tile/611245863.jpg",
+      name: "Гра для PS5 Mafia: The Old Country PS5 (5026555439053)",
+      rate: undefined,
+      oldPrice: 2299,
+      newPrice: undefined
+    },
+    {
+      img: "https://content2.rozetka.com.ua/goods/images/big_tile/580765610.jpg",
+      name: "Упакування безалкогольного напою Coca-Cola 0.25 л х 12 пляшок (54490086)",
+      rate: 5,
+      oldPrice: 489,
+      newPrice: 464
+    },
+    {
+      img: "https://content1.rozetka.com.ua/goods/images/big_tile/663317110.jpg",
+      name: "Напій Bubble Milk Tea з тапіокою (boba), 340 мл",
+      rate: undefined,
+      oldPrice: 65,
+      newPrice: 61,
+    },
+    {
+      img: "https://content.rozetka.com.ua/goods/images/big_tile/310069294.png",
+      name: "М'яка іграшка Спайк із Бравл Старс / 24 см, популярний герой Spike з гри Brawl Stars (113050)",
+      rate: 4,
+      oldPrice: 350,
+      newPrice: 300,
+    },
+    {
+      img: "https://content2.rozetka.com.ua/goods/images/big_tile/310071258.jpg",
+      name: "М'яка іграшка Ворон з Бравл Старс / 24 см, популярний герой Voron з гри Brawl Stars (113050)",
+      rate: 1,
+      oldPrice: 270,
+      newPrice: undefined,
+    },
+    {
+      img: "https://content1.rozetka.com.ua/goods/images/big_tile/626430244.jpg",
+      name: "Картина за номерами Ideyka Спокій у тиші з фарбами металік extra 40х50 см (KHO6850)",
+      rate: 4,
+      oldPrice: 322,
+      newPrice: 290,
+    },
+    {
+      img: "https://content2.rozetka.com.ua/goods/images/big_tile/419903386.jpg",
+      name: "Від бліх та кліщів Elanco Credelio Жувальні таблетки від бліх та кліщів для кішок 1 табл (184435)",
+      rate: 5,
+      oldPrice: 545,
+      newPrice: undefined,
+    },
+    {
+      img: "https://content2.rozetka.com.ua/goods/images/big_tile/591678129.jpg",
+      name: "Сорочка чоловіча синя байкова в клітку 1712-3 2XL",
+      rate: undefined,
+      oldPrice: 1591,
+      newPrice: 1511,
+    },
+    {
+      img: "https://content.rozetka.com.ua/goods/images/big_tile/269999475.jpg",
+      name: "БФП HP LaserJet M141w with Wi-Fi (7MD74A)",
+      rate: 4,
+      oldPrice: 9999,
+      newPrice: 9499,
+    },
+    {
+      img: "https://content.rozetka.com.ua/goods/images/big_tile/525714112.jpg",
+      name: "Шина Michelin Primacy 5 XL FRV 235/45R18 98Y (Michelin 894109)",
+      rate: undefined,
+      oldPrice: 12748,
+      newPrice: 8810,
+    },
+    {
+      img: "https://content2.rozetka.com.ua/goods/images/big_tile/308907903.jpg",
+      name: "Лопата коротка Fiskars Solid (1066715)",
+      rate: 5,
+      oldPrice: 1299,
+      newPrice: 1199,
+    },
+    {
+      img: "https://content1.rozetka.com.ua/goods/images/big_tile/549040098.jpg",
+      name: "Вхідні двері Двері Комфорту ВІП 1200x 2050 мм, Праві і ліві",
+      rate: 5,
+      oldPrice: 49000,
+      newPrice: 37000,
+    }
+  ]
+  let container = document.getElementById("products-container");
+
+  for (let i = 0; i < products.length; i++) {
+    let card = CreateCard(
+      products[i].img,
+      products[i].name,
+      products[i].rate,
+      products[i].oldPrice,
+      products[i].newPrice,
+    )
+    container.appendChild(card);
+  }
+
+</script>
+
+</body>
+
+</html>
